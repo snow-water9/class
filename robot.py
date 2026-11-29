@@ -41,6 +41,7 @@ class detector:
                 self.aspect=float(h)/w
                 if self.minaspect< self.aspect<self.maxaspect:
                     self.vaild_outline.append({'x':x,'y':y,'w':w,'h':h,'cx':x+w//2,'cy':y+h//2})
+
 valid_combinations=[]
 class red_bar(detector):
     def __init__(self,red_mask):
@@ -85,15 +86,12 @@ class white_digit(detector):
             digits_in_middle = []  
         for digit in self.vaild_outline:
             if (left_bar['x'] +left_bar['w'] < digit['cx'] < right_bar['x']):
-                    digits_in_middle.append(digit)            
-            
+                    digits_in_middle.append(digit)                        
             if len(digits_in_middle) != 1:
                 continue                
             target_digit = digits_in_middle[0]            
             if target_digit['h'] <= left_bar['h']*0.7 or target_digit['h'] <= right_bar['h']*0.7:
                 continue
-
-
             draw_x_min = left_bar['x']
             draw_x_max = right_bar['x'] + right_bar['w']           
             draw_y_min = target_digit['y']
@@ -119,10 +117,6 @@ if __name__ == '__main__':
     wd = white_digit(digit_mask, rb)
     wd.find_contours(digit_mask)    
     result_img, combos = wd.findContours(frame, digit_mask)
-
-
-
-
     cv2.imshow('Result', result_img)
     cv2.waitKey(0)
     cv2.destroyAllWindows()
